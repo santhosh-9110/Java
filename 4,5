@@ -1,0 +1,67 @@
+4) Writing a Java program to calculate the area of different geometric shapes using method overloading
+import java.util.Scanner;
+class Area {
+    // Area of circle
+    void area(double radius) {
+        System.out.println("Area of Circle = " + (Math.PI * radius * radius));
+    }
+    // Area of rectangle
+    void area(double length, double breadth) {
+        System.out.println("Area of Rectangle = " + (length * breadth));
+    }
+    // Area of triangle
+    void area(double base, double height, int triangle) {
+        System.out.println("Area of Triangle = " + (0.5 * base * height));
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Area obj = new Area();
+        System.out.print("Enter radius of circle: ");
+        double r = sc.nextDouble();
+        obj.area(r);
+        System.out.print("Enter length of rectangle: ");
+        double l = sc.nextDouble();
+        System.out.print("Enter breadth of rectangle: ");
+        double b = sc.nextDouble();
+        obj.area(l, b);
+        System.out.print("Enter base of triangle: ");
+        double base = sc.nextDouble();
+        System.out.print("Enter height of triangle: ");
+        double height = sc.nextDouble();
+        obj.area(base, height, 1);
+        sc.close();
+    }
+}
+5) Writing a program to handle Arithmetic Exception and Array IndexOutOfBounds Exception using try, catch, and finally blocks.
+
+import java.util.Scanner;
+class ExceptionDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            // Arithmetic Exception
+            System.out.print("Enter numerator: ");
+            int a = sc.nextInt();
+            System.out.print("Enter denominator: ");
+            int b = sc.nextInt();
+            int result = a / b;
+            System.out.println("Result = " + result);
+            // Array Index Out Of Bounds Exception
+            int[] numbers = {10, 20, 30, 40, 50};
+            System.out.print("Enter array index (0-4): ");
+            int index = sc.nextInt();
+            System.out.println("Value = " + numbers[index]);
+        }
+
+        catch (ArithmeticException e) {
+            System.out.println("Arithmetic Exception: Cannot divide by zero.");
+        }
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array Index Out Of Bounds Exception: Invalid array index.");
+        }
+        finally {
+            System.out.println("Finally block executed.");
+            sc.close();
+        }
+    }
+}
